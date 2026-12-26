@@ -5,10 +5,10 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="apple-mobile-web-app-title" content="Waiting">
+<meta name="apple-mobile-web-app-title" content="Margin">
 <meta name="theme-color" content="#14110e">
 <link rel="apple-touch-icon" href="icon.png">
-<title>Waiting</title>
+<title>Margin</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Inter:wght@400;500&display=swap" rel="stylesheet">
@@ -121,12 +121,89 @@
   .next-item p{margin:4px 0 0;font-size:14px}
   .bignext .opt{font-family:var(--serif);font-size:23px}
   .homelink{display:block;text-align:center;margin-top:22px;font-size:14px;color:var(--faint);text-decoration:underline;text-underline-offset:3px}
+
+  /* The Appian Way: a map you drag and zoom */
+  .roadbtn{display:flex;align-items:baseline;justify-content:space-between;gap:10px;width:100%;padding:14px 16px;border-radius:14px;border:1px solid var(--line);text-decoration:none;margin-bottom:8px}
+  .roadbtn span{font-family:var(--serif);font-weight:600;font-size:20px}
+  .roadbtn small{font-size:12px;color:var(--faint)}
+  .sheet-bg{position:fixed;inset:0;z-index:20;background:rgba(10,8,6,.6);opacity:0;pointer-events:none;transition:opacity .25s}
+  .sheet-bg.show{opacity:1;pointer-events:auto}
+  .sheet{position:fixed;left:0;right:0;bottom:0;z-index:21;max-height:86svh;overflow-y:auto;background:var(--panel);border-top:1px solid var(--line);border-radius:20px 20px 0 0;padding:22px 22px calc(22px + env(safe-area-inset-bottom));transform:translateY(105%);transition:transform .3s ease;visibility:hidden}
+  .sheet.show{transform:none;visibility:visible}
+  .sheet h2{padding-right:36px}
+  .sheet h2 a{text-decoration:none}
+  .sheet h2 .and{font-style:italic;font-weight:500;color:var(--faint)}
+  .sheet .sheet-p{margin-top:12px}
+  .sheet .sheet-q{font-size:25px;margin-bottom:14px}
+  .sheet textarea{min-height:110px}
+  .sheet-x{position:absolute;top:14px;right:14px;width:34px;height:34px;border-radius:50%;border:1px solid var(--line);font-size:20px;line-height:1;color:var(--muted)}
+  @media (min-width:640px){.sheet{left:50%;right:auto;width:560px;margin-left:-280px}}
+  @media (prefers-reduced-motion:reduce){.sheet,.sheet-bg{transition:none}}
+  .sheet .sheet-btn{text-align:center;text-decoration:none}
+  .mapstage{position:fixed;inset:0;overflow:hidden;touch-action:none;background:#0e100c;cursor:grab;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+  .mapstage.dragging{cursor:grabbing}
+  .maplayer{position:absolute;left:0;top:0;transform-origin:0 0}
+  .mapsvg{display:block}
+  .mapsvg text{font-family:'Cormorant Garamond',Georgia,serif}
+  .m-sea{fill:#11150f}
+  .m-land{fill:#1e1a14;stroke:rgba(185,173,156,.22);stroke-width:2;stroke-linejoin:round}
+  .m-ridge{fill:none;stroke:#5c4a36;stroke-width:2.4;stroke-linecap:round;opacity:.7}
+  .m-sea-name{font-style:italic;font-size:46px;letter-spacing:.3em;fill:#5f6b5e;opacity:.55}
+  .m-frame{fill:none;stroke:rgba(211,154,74,.35);stroke-width:3}
+  .m-frame.thin{stroke-width:1.2;stroke:rgba(211,154,74,.22)}
+  .m-region{font-size:64px;letter-spacing:.32em;text-transform:uppercase;fill:#c0674a;opacity:.32;font-weight:600}
+  .m-roadbed{fill:none;stroke:#2a231b;stroke-width:26;stroke-linecap:round;stroke-linejoin:round}
+  .m-cobble{fill:#3a3127;stroke:#7d6a52;stroke-width:.8;stroke-linejoin:round}
+  .m-kerb{fill:none;stroke:#c0674a;stroke-width:1.6;opacity:.85;stroke-linecap:round}
+  .m-tower{fill:#1e1a14;stroke:#c0674a;stroke-width:1.6;stroke-linejoin:round}
+  .m-station{font-size:22px;letter-spacing:.2em;text-transform:uppercase;fill:#c0674a;opacity:.75}
+  .m-city{fill:#14110e;stroke:#d39a4a;stroke-width:3}
+  .m-city.in{fill:#d39a4a;stroke:none;opacity:.8}
+  .m-cityname{font-size:44px;letter-spacing:.28em;text-transform:uppercase;fill:#f3ece1;font-weight:600}
+  .m-break{fill:none;stroke:#857a6b;stroke-width:2;stroke-dasharray:10 6;opacity:.55}
+  .m-break.ready{stroke:#b9ad9c;opacity:.9}
+  .m-break.crossed{stroke:#d39a4a;stroke-dasharray:none;opacity:.9}
+  .m-break.tick{stroke-dasharray:none}
+  .m-side{fill:none;stroke:#d39a4a;stroke-width:2;stroke-dasharray:3 5;stroke-linecap:round;opacity:.9}
+  .m-tower.small{stroke:#d39a4a}
+  .m-ans{font-size:17px;font-style:italic;fill:#ddd3c4}
+  .m-name{font-size:22px;font-weight:600;fill:#f3ece1}
+  .m-num{font-family:Inter,system-ui,sans-serif!important;font-size:10px;letter-spacing:.2em;fill:#857a6b}
+  .m-stone{fill:#2a241d;stroke:#b9ad9c;stroke-width:1.5;opacity:.45}
+  .m-stone.on{fill:#d39a4a;stroke:#d39a4a;opacity:1}
+  .m-hit{fill:transparent}
+  .zfar .m-name,.zfar .m-ans,.zfar .m-side,.zfar .m-tower,.zfar .m-station{display:none}
+  .zfar .m-region{font-size:150px;letter-spacing:.1em;opacity:.55}
+  .zfar .m-cityname{font-size:110px}
+  .zmid .m-ans{display:none}
+  .map-stats{position:fixed;left:14px;right:70px;bottom:calc(14px + env(safe-area-inset-bottom));z-index:5;display:flex;justify-content:flex-start;pointer-events:none}
+  .map-stats{font-size:12px;line-height:1.4;color:var(--muted)}
+  .map-stats a{color:var(--ochre);pointer-events:auto}
+  .map-stats{text-shadow:0 1px 6px #0e100c}
+  .map-ctrl{position:fixed;right:14px;bottom:calc(14px + env(safe-area-inset-bottom));z-index:5;display:flex;flex-direction:column;gap:8px}
+  .map-ctrl button{width:40px;height:40px;border-radius:50%;border:1px solid rgba(243,236,225,.35);background:rgba(20,17,14,.75);display:grid;place-items:center;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+  .map-ctrl svg{width:18px;height:18px}
+  .map-banner{position:fixed;top:calc(58px + env(safe-area-inset-top));left:14px;right:14px;z-index:5;font-size:13px;line-height:1.5;color:var(--muted);background:rgba(29,25,21,.92);border:1px solid var(--line);border-radius:12px;padding:9px 13px}
+  .map-banner a{color:var(--ochre)}
+  .map-hint{position:fixed;left:50%;bottom:calc(64px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:5;white-space:nowrap;font-size:13px;color:var(--ink);background:rgba(20,17,14,.85);border:1px solid var(--line);border-radius:999px;padding:8px 14px;pointer-events:none;transition:opacity .6s}
+  .map-hint.gone{opacity:0}
+
+  /* Sample run-through */
+  .demo-art{position:relative;height:30svh;margin:calc(-70px - env(safe-area-inset-top)) -26px 18px;background:#1d1611 center 30%/cover no-repeat}
+  .demo-art::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(20,17,14,.45) 0%,rgba(20,17,14,0) 35%,rgba(20,17,14,0) 55%,var(--bg) 100%)}
+  .demo-when{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--ochre);margin-bottom:8px}
+  .demo-answer{min-height:110px;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px;font:16px/1.5 var(--sans);color:var(--ink);white-space:pre-wrap}
+  .demo-saved{font-size:13px;color:var(--muted);margin-top:10px}
+  .demo-go{display:block;text-align:center;text-decoration:none;margin-top:22px}
+  .demo-banner{font-size:13px;line-height:1.5;color:var(--muted);background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:10px 14px;margin:0 0 20px}
+  .demo-banner a{color:var(--ochre)}
+  .samplelink{display:block;text-align:center;margin:4px 0 0;font-size:14px;color:var(--faint);text-decoration:underline;text-underline-offset:3px}
 </style>
 </head>
 <body>
 
 <div class="top" id="top">
-  <span class="topL" id="topL"><span class="brand">Waiting</span></span>
+  <span class="topL" id="topL"><span class="brand">Margin</span></span>
   <span class="topR"><span class="steps" id="steps"></span>
     <button class="sound" id="sound" aria-label="Play music" aria-pressed="false">
       <svg class="off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5L6 9H3v6h3l5 4z"/><path d="M22 9l-6 6M16 9l6 6"/></svg>
@@ -1120,9 +1197,10 @@ window.CARDS.push(
   const CARDS = window.CARDS;
   const BY_ID = Object.fromEntries(CARDS.map(c => [c.id, c]));
   const GROUPS = ["Living well", "Knowing", "Reality", "Self and mind", "Existence and meaning", "Society and power"];
+  let DEMO = null; // set only while the sample run-through is open; it reads and writes here, never to localStorage
   const store = {
-    get(k){ try { return localStorage.getItem(k); } catch(e){ return null; } },
-    set(k,v){ try { localStorage.setItem(k,v); return true; } catch(e){ return false; } }
+    get(k){ if (DEMO) return k in DEMO ? DEMO[k] : null; try { return localStorage.getItem(k); } catch(e){ return null; } },
+    set(k,v){ if (DEMO) { DEMO[k] = v; return true; } try { localStorage.setItem(k,v); return true; } catch(e){ return false; } }
   };
   const esc = s => String(s).replace(/[&<>"]/g, ch => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[ch]));
   const img = c => c.art.file ? c.art.file : 'images/' + c.id + '.jpg';
@@ -1135,8 +1213,11 @@ window.CARDS.push(
     $('topL').innerHTML = '';
     $('steps').innerHTML = '';
     $('top').classList.remove('solid');
-    let h = '<div class="home" id="scroller"><h1>Waiting</h1><p class="sub">One idea at a time, for the minutes in between. Swipe up through a card to go deeper.</p>';
+    let h = '<div class="home" id="scroller"><h1>Margin</h1><p class="sub">One idea at a time, for the minutes in between. Swipe up through a card to go deeper.</p>';
     h += '<button class="surprise" id="surprise">Show me an idea</button>';
+    const linkedCount = CARDS.filter(c => store.get('waiting.' + c.id + '.link')).length;
+    h += '<a class="roadbtn" href="#road"><span>The Appian Way</span><small>Your idea map · ' + linkedCount + ' of ' + CARDS.length + ' linked</small></a>';
+    h += '<a class="samplelink" href="#demo">See a sample run-through</a>';
     GROUPS.forEach(g => {
       h += '<div class="grp">' + esc(g) + '</div>';
       CARDS.filter(c => c.group === g).forEach(c => {
@@ -1212,7 +1293,7 @@ window.CARDS.push(
     const rel = c.related.map(id => BY_ID[id]).filter(Boolean);
     h += '<section class="screen text bignext"><div class="body"><div class="label">Where next</div><h2>Follow the thread</h2><p style="margin-top:12px">Ideas this one connects to:</p><div class="poll">' +
       rel.map(r => '<a class="opt" href="#' + r.id + '">' + esc(r.concept) + '<small>' + esc(r.thinker) + ': ' + esc(r.idea) + '</small></a>').join('') +
-      '</div><a class="homelink" href="#">All ideas</a></div></section>';
+      '</div><a class="homelink" href="#road">See it on your road</a><a class="homelink" href="#">All ideas</a></div></section>';
 
     h += '</main>';
     $('view').innerHTML = h;
@@ -1263,11 +1344,542 @@ window.CARDS.push(
     });
   }
 
+  /* ---------- The Appian Way: idea map ---------- */
+  // Pairs of ideas that pull against each other. Each one is drawn as a broken road between its two milestones.
+  const TENSIONS = [
+    { a: 'flux', b: 'being-is-one',
+      text: 'Heraclitus says everything flows and nothing stays the same. Parmenides says change is impossible, because what is cannot become what is not.',
+      q: 'What has changed completely in your life and is somehow still the same thing?' },
+    { a: 'blank-slate', b: 'lenses-of-the-mind',
+      text: 'Locke says the mind starts empty and experience writes everything on it. Kant says the mind brings space, time and cause to every experience before anything is written.',
+      q: 'What do you see in the world that you suspect you brought with you?' },
+    { a: 'mind-body-dualism', b: 'embodiment',
+      text: 'Descartes says you are a thinking thing that happens to have a body. Merleau-Ponty says you are a body, and thinking is something the body does.',
+      q: 'When did your body know something before you did?' },
+    { a: 'greatest-happiness', b: 'categorical-imperative',
+      text: 'Mill judges an act by how much happiness it produces. Kant judges it by the rule behind it, whatever the results.',
+      q: 'What would you refuse to do even if it made everyone better off?' },
+    { a: 'flourishing', b: 'existence-precedes-essence',
+      text: 'Aristotle says a person has a nature, and living well means fulfilling it. Sartre says there is no human nature until you make one by choosing.',
+      q: 'Which part of you feels given, and which part feels chosen?' },
+    { a: 'leap-of-faith', b: 'the-absurd',
+      text: 'Kierkegaard says reason runs out and only a leap of faith carries you further. Camus calls that leap philosophical suicide: a way of escaping the problem instead of living with it.',
+      q: 'Where do you trust something you can’t justify, and is that courage or escape?' },
+    { a: 'bad-faith', b: 'the-unconscious',
+      text: 'Sartre says we lie to ourselves and, at some level, know we are doing it. Freud says part of the mind is genuinely hidden from us.',
+      q: 'Think of a habit you can’t explain. Is it something you can’t see, or something you won’t look at?' },
+    { a: 'tranquillity', b: 'the-will',
+      text: 'Epicurus says calm comes from wanting less, and that the wants worth keeping are easy to satisfy. Schopenhauer says wanting never stops: each desire you satisfy makes room for the next.',
+      q: 'Is there a want you have truly let go of, or did it only change shape?' }
+  ].filter(t => BY_ID[t.a] && BY_ID[t.b]);
+  const crossKey = t => 'waiting.cross.' + t.a + '~' + t.b;
+  const roman = n => [[1000,'M'],[900,'CM'],[500,'D'],[400,'CD'],[100,'C'],[90,'XC'],[50,'L'],[40,'XL'],[10,'X'],[9,'IX'],[5,'V'],[4,'IV'],[1,'I']]
+    .reduce((s, [v, r]) => { while (n >= v) { s += r; n -= v; } return s; }, '');
+  function sideTaken(c){
+    const v = store.get('waiting.' + c.id + '.side');
+    if (!v) return '';
+    if (v === 'a') return c.thinker;
+    if (v === 'b') return c.objection ? c.objection.who : '';
+    return v.charAt(0).toUpperCase() + v.slice(1);
+  }
+
+  /* The map is laid out in map units. Places are real latitudes and longitudes, turned so that
+     slightly squashed top to bottom, the way the Peutinger map squashes Italy. North is up. */
+  const GEO = (() => {
+    const C = Math.cos(41.3 * Math.PI / 180);
+    const TH = 0, S = 9, V = 0.85, cs = Math.cos(TH), sn = Math.sin(TH);
+    const P = (lat, lon) => {
+      const px = (lon - 12.49) * C * 111, py = (41.89 - lat) * 111;
+      return [(px * cs + py * sn) * S, (-px * sn + py * cs) * S * V];
+    };
+    const ll = a => a.map(p => P(p[0], p[1]));
+    return {
+      P,
+      land: [
+        // Italy, from the French border round the boot to Trieste, closed through the Alps
+        ll([[43.79,7.6],[44.41,8.93],[44.1,9.82],[43.55,10.31],[42.93,10.5],[42.44,11.2],[42.09,11.8],[41.73,12.28],[41.45,12.62],[41.23,13.05],[41.28,13.25],[41.21,13.57],[41.02,13.93],[40.84,14.25],[40.63,14.37],[40.68,14.77],[40.35,14.99],[40.03,15.28],[40.07,15.63],[39.81,15.79],[39.36,16.04],[39.13,16.07],[38.73,16.16],[38.68,15.9],[38.62,15.83],[38.43,15.9],[38.25,15.72],[38.11,15.65],[37.92,16.06],[38.33,16.45],[38.69,16.55],[38.93,16.95],[39.08,17.13],[39.38,17.07],[39.75,16.5],[40.1,16.65],[40.37,16.82],[40.47,17.24],[40.3,17.6],[40.06,17.98],[39.8,18.36],[40.15,18.49],[40.43,18.2],[40.64,17.94],[40.95,17.3],[41.13,16.87],[41.32,16.28],[41.63,15.92],[41.88,16.18],[41.93,15.88],[42.0,14.99],[42.12,14.71],[42.46,14.21],[42.95,13.88],[43.62,13.52],[44.06,12.57],[44.42,12.25],[44.95,12.5],[45.44,12.33],[45.65,13.77],[46.5,13.7],[46.6,12],[47.0,11],[46.5,10],[46.2,8.9],[46.0,7.0],[44.2,7.0]]),
+        // Sicily
+        ll([[38.27,15.65],[37.85,15.29],[37.5,15.09],[37.07,15.29],[36.69,15.13],[36.73,14.85],[37.06,14.25],[37.1,13.94],[37.27,13.58],[37.5,13.08],[37.65,12.59],[37.8,12.43],[38.02,12.51],[38.18,12.73],[38.12,13.36],[38.04,14.02],[38.22,15.24]]),
+        // Corsica and Sardinia
+        ll([[43.0,9.45],[42.7,9.45],[42.1,9.55],[41.4,9.2],[41.6,8.8],[42.1,8.6],[42.5,8.65],[43.0,9.35]]),
+        ll([[41.25,9.2],[40.9,9.7],[40.0,9.7],[39.2,9.6],[39.0,8.6],[39.9,8.4],[40.6,8.2],[41.0,8.4]]),
+        // The far shore of the Adriatic and the Ionian, closed off beyond the edge of the map
+        ll([[45.65,13.77],[44.87,13.85],[45.33,14.44],[44.12,15.23],[43.51,16.44],[42.65,18.09],[42.42,18.77],[42.09,19.1],[41.32,19.45],[40.47,19.49],[39.87,20.0],[38.96,20.75],[38.25,21.73],[37.0,21.6],[36.0,23.0],[36.0,26.0],[47.0,26.0],[47.0,13.8]])
+      ],
+      // The Apennines, drawn as little ridges
+      ridge: ll([[44.3,10.3],[43.9,11.3],[43.5,12.2],[43.0,12.9],[42.5,13.3],[42.0,13.8],[41.6,14.3],[41.3,14.8],[40.9,15.4],[40.5,15.8],[40.0,16.0],[39.5,16.2],[39.0,16.4],[38.5,16.2]]),
+      // The real stations of the Via Appia, in order
+      route: [['Roma',41.89,12.49],['Aricia',41.72,12.67],['Forum Appii',41.47,13.0],['Tarracina',41.29,13.25],['Fundi',41.36,13.44],['Formiae',41.26,13.6],['Minturnae',41.24,13.77],['Sinuessa',41.15,13.85],['Capua',41.08,14.25],['Caudium',41.05,14.6],['Beneventum',41.13,14.78],['Aeclanum',41.06,15.0],['Venusia',40.96,15.82],['Silvium',40.85,16.25],['Tarentum',40.47,17.24],['Uria',40.47,17.63],['Brundisium',40.64,17.94]],
+      named: ['Tarracina', 'Capua', 'Beneventum', 'Venusia', 'Tarentum'],
+      seas: [['Mare Tyrrhenum',40.2,12.4],['Mare Adriaticum',42.7,15.9],['Mare Ionium',38.9,18.4],['Sicilia',37.6,14.2]]
+    };
+  })();
+
+  function rng(seed){ return () => { seed |= 0; seed = seed + 0x6D2B79F5 | 0; let t = Math.imul(seed ^ seed >>> 15, 1 | seed); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
+
+  // The road: a smooth curve through the real stations, with extra bends between them so it winds across the map.
+  const ROAD = (() => {
+    const way = GEO.route.map(r => GEO.P(r[1], r[2]));
+    const ctrl = [way[0]];
+    let flip = 1;
+    for (let i = 0; i < way.length - 1; i++) {
+      const a = way[i], b = way[i + 1], dx = b[0] - a[0], dy = b[1] - a[1], len = Math.hypot(dx, dy);
+      const k = Math.round(len / 420);
+      for (let j = 1; j <= k; j++) {
+        const coast = i < 7 || i > 12, cap = coast ? 70 : 300;
+        const u = j / (k + 1), amp = Math.min(cap, len * 0.45 / Math.max(1, k * 0.7)) * (coast ? -Math.abs(flip) : flip);
+        flip = -flip;
+        ctrl.push([a[0] + dx * u - dy / len * amp, a[1] + dy * u + dx / len * amp]);
+      }
+      ctrl.push(b);
+    }
+    let dense = [];
+    for (let i = 0; i < ctrl.length - 1; i++) {
+      const p0 = ctrl[i - 1] || ctrl[i], p1 = ctrl[i], p2 = ctrl[i + 1], p3 = ctrl[i + 2] || p2;
+      for (let j = 0; j < 30; j++) {
+        const t = j / 30, t2 = t * t, t3 = t2 * t;
+        dense.push([0, 1].map(d => 0.5 * (2 * p1[d] + (-p0[d] + p2[d]) * t + (2 * p0[d] - 5 * p1[d] + 4 * p2[d] - p3[d]) * t2 + (-p0[d] + 3 * p1[d] - 3 * p2[d] + p3[d]) * t3)));
+      }
+    }
+    dense.push(ctrl[ctrl.length - 1]);
+    const lengths = pts => { const L = [0]; for (let i = 1; i < pts.length; i++) L.push(L[i - 1] + Math.hypot(pts[i][0] - pts[i - 1][0], pts[i][1] - pts[i - 1][1])); return L; };
+    const resample = (pts, step) => {
+      const L = lengths(pts), total = L[L.length - 1], out = [];
+      let j = 0;
+      for (let s = 0; s <= total; s += step) {
+        while (j < L.length - 2 && L[j + 1] < s) j++;
+        const u = (s - L[j]) / ((L[j + 1] - L[j]) || 1);
+        out.push([pts[j][0] + (pts[j + 1][0] - pts[j][0]) * u, pts[j][1] + (pts[j + 1][1] - pts[j][1]) * u]);
+      }
+      out.push(pts[pts.length - 1]);
+      return out;
+    };
+    const wound = dense;
+    const pts = resample(wound, 5), L = lengths(pts);
+    const at = s => {
+      let i = Math.min(pts.length - 2, Math.max(0, Math.round(s / L[L.length - 1] * (pts.length - 1))));
+      const a = pts[Math.max(0, i - 2)], b = pts[Math.min(pts.length - 1, i + 2)];
+      const dx = b[0] - a[0], dy = b[1] - a[1], m = Math.hypot(dx, dy) || 1;
+      return { x: pts[i][0], y: pts[i][1], tx: dx / m, ty: dy / m };
+    };
+    const xs = pts.map(p => p[0]), ys = pts.map(p => p[1]);
+    const box = { x: Math.min(...xs) - 700, y: Math.min(...ys) - 650, w: 0, h: 0 };
+    box.w = Math.max(...xs) + 700 - box.x; box.h = Math.max(...ys) + 650 - box.y;
+    return { pts, total: L[L.length - 1], at, box };
+  })();
+
+  const f1 = v => Math.round(v * 10) / 10;
+  const wrapText = (str, n, lines) => {
+    const words = String(str).split(/\s+/), out = [];
+    let cur = '';
+    for (const w of words) {
+      if ((cur + ' ' + w).trim().length > n && cur) { out.push(cur); cur = w; if (out.length === lines) break; }
+      else cur = (cur + ' ' + w).trim();
+    }
+    if (out.length < lines && cur) out.push(cur);
+    const used = out.join(' ').length;
+    if (used < String(str).trim().length && out.length) out[out.length - 1] = out[out.length - 1].replace(/[\s,.;:]*$/, '') + '…';
+    return out;
+  };
+
+  function buildMap(){
+    const B = ROAD.box, R = rng(7), N = CARDS.length;
+    const order = GROUPS.flatMap(g => CARDS.filter(c => c.group === g));
+    const poly = p => 'M' + p.map(q => f1(q[0]) + ' ' + f1(q[1])).join('L') + 'Z';
+    let s = '<svg xmlns="http://www.w3.org/2000/svg" class="mapsvg" width="' + f1(B.w) + '" height="' + f1(B.h) + '" viewBox="' + f1(B.x) + ' ' + f1(B.y) + ' ' + f1(B.w) + ' ' + f1(B.h) + '">';
+    s += '<defs><clipPath id="frameClip"><rect x="' + f1(B.x + 30) + '" y="' + f1(B.y + 30) + '" width="' + f1(B.w - 60) + '" height="' + f1(B.h - 60) + '" rx="18"/></clipPath></defs>';
+    // Ground: sea, land, coast, mountains and sea names
+    s += '<g clip-path="url(#frameClip)"><rect class="m-sea" x="' + f1(B.x) + '" y="' + f1(B.y) + '" width="' + f1(B.w) + '" height="' + f1(B.h) + '"/>';
+    s += '<path class="m-land" d="' + GEO.land.map(poly).join('') + '"/>';
+    let ridge = '';
+    GEO.ridge.forEach((p, i) => { if (!i) return; const q = GEO.ridge[i - 1];
+      for (let u = 0; u < 1; u += 0.34) { const x = q[0] + (p[0] - q[0]) * u, y = q[1] + (p[1] - q[1]) * u;
+        ridge += 'M' + f1(x - 30) + ' ' + f1(y + 10) + 'L' + f1(x - 12) + ' ' + f1(y - 16) + 'L' + f1(x + 2) + ' ' + f1(y + 4) + 'L' + f1(x + 14) + ' ' + f1(y - 10) + 'L' + f1(x + 30) + ' ' + f1(y + 10) + 'M' + f1(x - 12) + ' ' + f1(y - 16) + 'L' + f1(x - 6) + ' ' + f1(y + 8); } });
+    s += '<path class="m-ridge" d="' + ridge + '"/>';
+    GEO.seas.forEach(([name, lat, lon]) => { const p = GEO.P(lat, lon); s += '<text class="m-sea-name" x="' + f1(p[0]) + '" y="' + f1(p[1]) + '" text-anchor="middle">' + esc(name) + '</text>'; });
+    s += '</g><rect class="m-frame" x="' + f1(B.x + 30) + '" y="' + f1(B.y + 30) + '" width="' + f1(B.w - 60) + '" height="' + f1(B.h - 60) + '" rx="18"/>' +
+      '<rect class="m-frame thin" x="' + f1(B.x + 42) + '" y="' + f1(B.y + 42) + '" width="' + f1(B.w - 84) + '" height="' + f1(B.h - 84) + '" rx="12"/>';
+    // Regions: one faint name over each stretch of road
+    GROUPS.forEach((g, gi) => {
+      const idx = order.map((c, i) => c.group === g ? i : -1).filter(i => i >= 0);
+      if (!idx.length) return;
+      const ps = idx.map(i => ROAD.at(ROAD.total * (i + 1) / (N + 1)));
+      const cx = ps.reduce((t, p) => t + p.x, 0) / ps.length;
+      const yy = gi % 2 ? Math.max(...ps.map(p => p.y)) + 230 : Math.min(...ps.map(p => p.y)) - 170;
+      s += '<text class="m-region" x="' + f1(cx) + '" y="' + f1(yy) + '" text-anchor="middle">' + esc(g) + '</text>';
+    });
+    // The road: two sketched kerbs and rows of cobbles
+    const kerb = side => { let d = '';
+      for (let pass = 0; pass < 2; pass++) {
+        d += 'M';
+        ROAD.pts.forEach((p, i) => { if (i % 3) return; const q = ROAD.at(i / (ROAD.pts.length - 1) * ROAD.total);
+          const o = side * (13 + (R() - 0.5) * 1.6 + pass * 1.2);
+          d += (i ? 'L' : '') + f1(p[0] - q.ty * o) + ' ' + f1(p[1] + q.tx * o); });
+      }
+      return d; };
+    let cob = '';
+    for (let row = -1; row <= 1; row += 2) {
+      for (let sd = row > 0 ? 6 : 0; sd < ROAD.total; sd += 12) {
+        const q = ROAD.at(sd), cx = q.x - q.ty * row * 5.5 + (R() - .5) * 1.5, cy = q.y + q.tx * row * 5.5 + (R() - .5) * 1.5;
+        const w = 4.2 + R() * 1.2, h = 3.6 + R() * 1, a = Math.atan2(q.ty, q.tx) + (R() - .5) * .3, ca = Math.cos(a), sa = Math.sin(a);
+        const shape = [[-w, -h * .7], [-w * .6, -h], [w * .7, -h], [w, -h * .5], [w * .8, h], [-w * .8, h * .9]];
+        cob += 'M' + shape.map(([x, y]) => { x += (R() - .5); y += (R() - .5); return f1(cx + x * ca - y * sa) + ' ' + f1(cy + x * sa + y * ca); }).join('L') + 'Z';
+      }
+    }
+    s += '<path class="m-roadbed" d="M' + ROAD.pts.filter((p, i) => i % 2 === 0).map(p => f1(p[0]) + ' ' + f1(p[1])).join('L') + '"/>';
+    s += '<path class="m-cobble" d="' + cob + '"/><path class="m-kerb" d="' + kerb(1) + kerb(-1) + '"/>';
+    // Real stations along the way, in the Peutinger manner: a little twin-towered building and the Latin name
+    const tower = (x, y) => 'M' + f1(x - 9) + ' ' + f1(y) + 'v-14h5v4h8v-4h5v14Z';
+    GEO.route.forEach(([name, lat, lon]) => {
+      if (GEO.named.indexOf(name) < 0) return;
+      const p = GEO.P(lat, lon);
+      s += '<path class="m-tower" d="' + tower(p[0], p[1] + 70) + '"/><text class="m-station" x="' + f1(p[0]) + '" y="' + f1(p[1] + 92) + '" text-anchor="middle">' + esc(name) + '</text>';
+    });
+    const ends = [[ROAD.at(0), 'Roma'], [ROAD.at(ROAD.total), 'Brundisium']];
+    ends.forEach(([q, name], i) => {
+      s += '<circle class="m-city" cx="' + f1(q.x) + '" cy="' + f1(q.y) + '" r="22"/><circle class="m-city in" cx="' + f1(q.x) + '" cy="' + f1(q.y) + '" r="13"/>' +
+        '<text class="m-cityname" x="' + f1(q.x + (i ? 40 : -40)) + '" y="' + f1(q.y + 12) + '" text-anchor="' + (i ? 'start' : 'end') + '">' + name + '</text>';
+    });
+    // Broken roads between ideas that pull against each other
+    const pos = {};
+    order.forEach((c, i) => { pos[c.id] = ROAD.at(ROAD.total * (i + 1) / (N + 1)); });
+    TENSIONS.forEach((t, i) => {
+      const a = pos[t.a], b = pos[t.b]; if (!a || !b) return;
+      const mx = (a.x + b.x) / 2, my = (a.y + b.y) / 2, ch = Math.hypot(b.x - a.x, b.y - a.y);
+      const bend = Math.min(420, 110 + ch * 0.28), cx = mx, cy = my + (i % 2 ? bend : -bend);
+      const q = u => [(1 - u) * (1 - u) * a.x + 2 * (1 - u) * u * cx + u * u * b.x, (1 - u) * (1 - u) * a.y + 2 * (1 - u) * u * cy + u * u * b.y];
+      const crossed = !!store.get(crossKey(t)), ready = store.get('waiting.' + t.a + '.link') && store.get('waiting.' + t.b + '.link');
+      const cls = 'm-break' + (crossed ? ' crossed' : ready ? ' ready' : '');
+      const seg = (u0, u1) => { let d = ''; for (let k = 0; k <= 24; k++) { const p = q(u0 + (u1 - u0) * k / 24); d += (k ? 'L' : 'M') + f1(p[0]) + ' ' + f1(p[1]); } return d; };
+      const m = q(0.5);
+      if (crossed) s += '<path class="' + cls + '" d="' + seg(0, 1) + '"/>';
+      else {
+        const g0 = q(0.47), g1 = q(0.53), tick = (p, r) => { const dx = r[0] - p[0], dy = r[1] - p[1], l = Math.hypot(dx, dy) || 1; return 'M' + f1(p[0] - dy / l * 9) + ' ' + f1(p[1] + dx / l * 9) + 'L' + f1(p[0] + dy / l * 9) + ' ' + f1(p[1] - dx / l * 9); };
+        s += '<path class="' + cls + '" d="' + seg(0, 0.47) + seg(0.53, 1) + '"/><path class="' + cls + ' tick" d="' + tick(g0, g1) + tick(g1, g0) + '"/>';
+      }
+      s += '<circle class="m-hit" data-break="' + i + '" cx="' + f1(m[0]) + '" cy="' + f1(m[1]) + '" r="26"/>';
+    });
+    // Milestones, their names, and side roads to your answers
+    order.forEach((c, i) => {
+      const p = pos[c.id], link = store.get('waiting.' + c.id + '.link'), side = i % 2 ? 1 : -1;
+      if (link) {
+        const ox = -p.ty * side, oy = p.tx * side, nm = wrapText(c.concept, 18, 2), ans = wrapText('“' + link + '”', 26, 3);
+        const name = (x, y, anchor) => '<text class="m-name" x="' + f1(x) + '" y="' + f1(y) + '" text-anchor="' + anchor + '">' + nm.map((l, k) => '<tspan x="' + f1(x) + '" dy="' + (k ? 22 : 0) + '">' + esc(l) + '</tspan>').join('') + '</text>';
+        const answer = (x, y, anchor) => '<text class="m-ans" x="' + f1(x) + '" y="' + f1(y) + '" text-anchor="' + anchor + '">' + ans.map((l, k) => '<tspan x="' + f1(x) + '" dy="' + (k ? 19 : 0) + '">' + esc(l) + '</tspan>').join('') + '</text>';
+        let T, road;
+        if (Math.abs(ox) > 0.7) {
+          // Road runs up and down here: the name and answer sit to one side, with the side road leading to them.
+          const sg = ox > 0 ? 1 : -1, anchor = sg > 0 ? 'start' : 'end';
+          const h = nm.length * 22 + 14 + ans.length * 19, y0 = p.y - h / 2 + 16;
+          T = [p.x + sg * 56, p.y + 6];
+          road = 'M' + f1(p.x) + ' ' + f1(p.y) + 'C' + f1(p.x + sg * 20) + ' ' + f1(p.y + 30) + ' ' + f1(T[0] - sg * 30) + ' ' + f1(T[1] + 20) + ' ' + f1(T[0]) + ' ' + f1(T[1]);
+          s += name(T[0] + sg * 18, y0, anchor) + answer(T[0] + sg * 18, y0 + nm.length * 22 + 14, anchor);
+        } else {
+          // Road runs across here: the name sits just above or below, and the side road curves round it to the answer.
+          const up = oy < 0, sg = up ? -1 : 1, bulge = (p.tx >= 0 ? 1 : -1) * 130;
+          const nameY = up ? p.y - 24 - (nm.length - 1) * 22 : p.y + 36;
+          const edge = up ? p.y - 24 - (nm.length - 1) * 22 - 26 : p.y + 36 + (nm.length - 1) * 22 + 12;
+          T = [p.x, edge + sg * 22];
+          road = 'M' + f1(p.x) + ' ' + f1(p.y) + 'C' + f1(p.x + bulge) + ' ' + f1(p.y + sg * 10) + ' ' + f1(p.x + bulge) + ' ' + f1(T[1]) + ' ' + f1(T[0]) + ' ' + f1(T[1]);
+          s += name(p.x, nameY, 'middle') + answer(p.x, up ? T[1] - 22 - (ans.length - 1) * 19 : T[1] + 26, 'middle');
+        }
+        s += '<path class="m-side" d="' + road + '"/><path class="m-tower small" d="' + tower(T[0], T[1] + 6) + '"/>';
+      }
+      // Each milestone stands at the roadside; ideas not reached yet are a faint stone with no name.
+      const sx = p.x + p.ty * side * 22, sy = p.y - p.tx * side * 22;
+      s += '<path class="m-stone' + (link ? ' on' : '') + '" d="M' + f1(sx - 6) + ' ' + f1(sy + 10) + 'v-13a6 6 0 0 1 12 0v13Z"/>' +
+        '<circle class="m-hit" data-ms="' + c.id + '" data-n="' + (i + 1) + '" cx="' + f1((p.x + sx) / 2) + '" cy="' + f1((p.y + sy) / 2) + '" r="26"/>';
+    });
+    return s + '</svg>';
+  }
+
+  /* ---------- The map screen: drag to move, pinch or scroll to zoom ---------- */
+  let mapResize = null, mapKeys = null;
+  window.addEventListener('resize', () => { if (mapResize) mapResize(); });
+  document.addEventListener('keydown', e => { if (mapKeys) mapKeys(e); });
+
+  function renderRoad(){
+    $('topL').innerHTML = BACK + '<span class="brand">' + (DEMO ? 'Sam’s road' : 'The Appian Way') + '</span>';
+    $('steps').innerHTML = '';
+    $('top').classList.add('solid');
+    const linked = CARDS.filter(c => store.get('waiting.' + c.id + '.link')).length;
+    const crossed = TENSIONS.filter(t => store.get(crossKey(t))).length;
+    const icon = d => '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="' + d + '"/></svg>';
+    let hintSeen = false; try { hintSeen = !!sessionStorage.getItem('mapHint'); sessionStorage.setItem('mapHint', '1'); } catch(e){}
+    $('view').innerHTML = '<div class="mapstage zmid" id="stage" role="application" aria-label="Map of your ideas as a Roman road"><div class="maplayer" id="layer">' + buildMap() + '</div></div>' +
+      (DEMO ? '<div class="map-banner">This is Sam’s sample road. Nothing here is saved, and your own road is unchanged. <a href="#road">Back to your road</a></div>' : '') +
+      '<div class="map-stats">' + linked + ' of ' + CARDS.length + ' reached · ' + crossed + ' of ' + TENSIONS.length + ' breaks crossed · ' +
+        (DEMO ? '<a href="#demo">Replay</a>' : '<a href="#demo">See a sample</a>') + '</div>' +
+      '<div class="map-ctrl"><button id="zIn" aria-label="Zoom in">' + icon('M12 5v14M5 12h14') + '</button><button id="zOut" aria-label="Zoom out">' + icon('M5 12h14') + '</button>' +
+        '<button id="zAll" aria-label="See the whole road">' + icon('M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5') + '</button></div>' +
+      (hintSeen ? '' : '<div class="map-hint" id="mapHint">Drag to move · pinch to zoom · tap a stone</div>') +
+      '<div class="sheet-bg" id="sheetBg"></div><div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="sheetTitle"></div>';
+    $('sheetBg').addEventListener('click', closeBreak);
+    if (!hintSeen) setTimeout(() => { const h = $('mapHint'); if (h) h.classList.add('gone'); }, 3500);
+    panZoom();
+  }
+
+  function panZoom(){
+    const stage = $('stage'), layer = $('layer'), B = ROAD.box, camKey = DEMO ? 'camDemo' : 'cam';
+    const W = () => stage.clientWidth, H = () => stage.clientHeight;
+    const kMin = () => Math.min(W() / B.w, H() / B.h) * 0.96, kMax = 2.6;
+    let k = 0.8, tx = 0, ty = 0, idle = null;
+    const clamp = () => {
+      const w = W(), h = H();
+      const lx = w * 0.75 - B.w * k, hx = w * 0.25, ly = h * 0.75 - B.h * k, hy = h * 0.25;
+      tx = lx > hx ? (w - B.w * k) / 2 : Math.min(hx, Math.max(lx, tx));
+      ty = ly > hy ? (h - B.h * k) / 2 : Math.min(hy, Math.max(ly, ty));
+    };
+    const apply = () => {
+      clamp();
+      layer.style.transform = 'translate3d(' + tx + 'px,' + ty + 'px,0) scale(' + k + ')';
+      stage.className = 'mapstage ' + (k < 0.45 ? 'zfar' : k < 0.7 ? 'zmid' : 'znear') + (drag ? ' dragging' : '');
+      try { sessionStorage.setItem(camKey, JSON.stringify({ x: (W() / 2 - tx) / k + B.x, y: (H() / 2 - ty) / k + B.y, k })); } catch(e){}
+    };
+    // While moving, let the browser treat the map as one picture; afterwards redraw it sharp.
+    const busy = () => { layer.style.willChange = 'transform'; clearTimeout(idle); idle = setTimeout(() => { layer.style.willChange = 'auto'; }, 180); };
+    const centreOn = (x, y) => { tx = W() / 2 - (x - B.x) * k; ty = H() / 2 - (y - B.y) * k; };
+    const zoomAt = (nk, sx, sy) => {
+      nk = Math.max(kMin(), Math.min(kMax, nk));
+      tx = sx - (sx - tx) * nk / k; ty = sy - (sy - ty) * nk / k; k = nk;
+    };
+    const ease = (nk, sx, sy) => {
+      const k0 = k, steps = 12; let i = 0;
+      const tick = () => { i++; const target = k0 * Math.pow(nk / k0, i / steps); zoomAt(target, sx, sy); apply(); busy(); if (i < steps) requestAnimationFrame(tick); };
+      requestAnimationFrame(tick);
+    };
+
+    // Starting view: where you last were, or else your furthest milestone, or else Rome.
+    let cam = null; try { cam = JSON.parse(sessionStorage.getItem(camKey)); } catch(e){}
+    if (cam && cam.k) { k = Math.max(kMin(), Math.min(kMax, cam.k)); centreOn(cam.x, cam.y); }
+    else {
+      const order = GROUPS.flatMap(g => CARDS.filter(c => c.group === g));
+      let last = -1; order.forEach((c, i) => { if (store.get('waiting.' + c.id + '.link')) last = i; });
+      const p = last >= 0 ? ROAD.at(ROAD.total * (last + 1) / (order.length + 1)) : ROAD.at(0);
+      centreOn(p.x, p.y);
+    }
+    let drag = null;
+    apply();
+
+    const pts = new Map();
+    let pinch = null, moved = false, lastTap = 0, lastXY = [0, 0];
+    stage.addEventListener('pointerdown', e => {
+      stage.setPointerCapture(e.pointerId);
+      pts.set(e.pointerId, [e.clientX, e.clientY]);
+      if (pts.size === 1) { drag = { x: e.clientX, y: e.clientY, tx, ty }; moved = false; }
+      if (pts.size === 2) {
+        const [a, b] = [...pts.values()];
+        pinch = { d: Math.hypot(a[0] - b[0], a[1] - b[1]) || 1, k, mx: (a[0] + b[0]) / 2, my: (a[1] + b[1]) / 2, tx, ty };
+        moved = true;
+      }
+    });
+    stage.addEventListener('pointermove', e => {
+      if (!pts.has(e.pointerId)) return;
+      pts.set(e.pointerId, [e.clientX, e.clientY]);
+      if (pinch && pts.size >= 2) {
+        const [a, b] = [...pts.values()];
+        const d = Math.hypot(a[0] - b[0], a[1] - b[1]), mx = (a[0] + b[0]) / 2, my = (a[1] + b[1]) / 2;
+        const nk = Math.max(kMin(), Math.min(kMax, pinch.k * d / pinch.d));
+        // Keep the map point that was under the fingers' midpoint under it now.
+        const X = (pinch.mx - pinch.tx) / pinch.k, Y = (pinch.my - pinch.ty) / pinch.k;
+        k = nk; tx = mx - X * k; ty = my - Y * k;
+        apply(); busy();
+      } else if (drag) {
+        const dx = e.clientX - drag.x, dy = e.clientY - drag.y;
+        if (Math.abs(dx) + Math.abs(dy) > 6) moved = true;
+        if (moved) { tx = drag.tx + dx; ty = drag.ty + dy; apply(); busy(); }
+      }
+    });
+    const up = e => {
+      if (!pts.has(e.pointerId)) return;
+      pts.delete(e.pointerId);
+      if (pts.size === 1) { const [p] = [...pts.values()]; pinch = null; drag = { x: p[0], y: p[1], tx, ty }; return; }
+      if (pts.size) return;
+      pinch = null; drag = null; apply();
+      if (moved || e.type === 'pointercancel') return;
+      const el = document.elementFromPoint(e.clientX, e.clientY);
+      const hit = el && el.closest && el.closest('[data-ms],[data-break]');
+      if (hit && hit.dataset.ms) { openMilestone(BY_ID[hit.dataset.ms], +hit.dataset.n); return; }
+      if (hit && hit.dataset.break != null) { openBreak(TENSIONS[+hit.dataset.break]); return; }
+      const now = Date.now();
+      if (now - lastTap < 320 && Math.hypot(e.clientX - lastXY[0], e.clientY - lastXY[1]) < 30) { ease(k * 2, e.clientX, e.clientY); lastTap = 0; }
+      else { lastTap = now; lastXY = [e.clientX, e.clientY]; }
+    };
+    stage.addEventListener('pointerup', up);
+    stage.addEventListener('pointercancel', up);
+    stage.addEventListener('wheel', e => {
+      e.preventDefault();
+      // A pinch on a trackpad arrives as ctrl plus wheel; a mouse wheel zooms; two-finger scrolling moves the map.
+      const mouseWheel = e.deltaMode !== 0 || (e.deltaX === 0 && Math.abs(e.deltaY) >= 40 && Number.isInteger(e.deltaY));
+      if (e.ctrlKey) zoomAt(k * Math.exp(-e.deltaY * 0.01), e.clientX, e.clientY);
+      else if (mouseWheel) zoomAt(k * Math.exp(-Math.sign(e.deltaY) * 0.18), e.clientX, e.clientY);
+      else { tx -= e.deltaX; ty -= e.deltaY; }
+      apply(); busy();
+    }, { passive: false });
+    ['gesturestart', 'gesturechange'].forEach(n => stage.addEventListener(n, e => e.preventDefault()));
+    $('zIn').addEventListener('click', () => ease(k * 1.6, W() / 2, H() / 2));
+    $('zOut').addEventListener('click', () => ease(k / 1.6, W() / 2, H() / 2));
+    $('zAll').addEventListener('click', () => {
+      const k0 = k, x0 = (W() / 2 - tx) / k + B.x, y0 = (H() / 2 - ty) / k + B.y, k1 = kMin(), x1 = B.x + B.w / 2, y1 = B.y + B.h / 2;
+      let i = 0; const steps = 16;
+      const tick = () => { i++; const u = i / steps, s = u * u * (3 - 2 * u);
+        k = k0 * Math.pow(k1 / k0, s); centreOn(x0 + (x1 - x0) * s, y0 + (y1 - y0) * s); apply(); busy();
+        if (i < steps) requestAnimationFrame(tick); };
+      requestAnimationFrame(tick);
+    });
+    mapResize = () => { if (!document.body.contains(stage)) { mapResize = null; return; } apply(); };
+    mapKeys = e => {
+      if (!document.body.contains(stage)) { mapKeys = null; return; }
+      if ($('sheet') && $('sheet').classList.contains('show')) return;
+      const step = 80, map = { ArrowLeft: [step, 0], ArrowRight: [-step, 0], ArrowUp: [0, step], ArrowDown: [0, -step] };
+      if (map[e.key]) { tx += map[e.key][0]; ty += map[e.key][1]; apply(); e.preventDefault(); }
+      else if (e.key === '+' || e.key === '=') ease(k * 1.6, W() / 2, H() / 2);
+      else if (e.key === '-') ease(k / 1.6, W() / 2, H() / 2);
+    };
+  }
+
+  function showSheet(html){
+    $('sheet').innerHTML = html;
+    $('sheetBg').classList.add('show');
+    $('sheet').classList.add('show');
+    $('sheet').scrollTop = 0;
+    $('sheet').querySelectorAll('[data-close]').forEach(b => b.addEventListener('click', closeBreak));
+  }
+  // Tapping a milestone: the idea's title, then your answer. A stone not reached yet keeps its name hidden.
+  function openMilestone(c, n){
+    if (!c) return;
+    const link = store.get('waiting.' + c.id + '.link'), side = sideTaken(c);
+    let h = '<button class="sheet-x" data-close aria-label="Close">×</button><div class="label deeper-label">Milestone ' + roman(n) + (link ? ' · ' + esc(c.group) : '') + '</div>';
+    if (link) {
+      h += '<h2 id="sheetTitle">' + esc(c.concept) + '</h2><div class="dates">' + esc(c.thinker) + (side ? ' · you sided with ' + esc(side) : '') + '</div>' +
+        '<div class="earlier" style="margin:18px 0"><div class="label">Your answer</div><p>“' + esc(link) + '”</p></div>' +
+        '<div class="row"><a class="primary sheet-btn" href="#' + c.id + '">Open the card</a><button class="ghost" data-close>Close</button></div>';
+    } else {
+      h += '<h2 id="sheetTitle">Not reached yet</h2><p class="sheet-p">Answer this idea’s question and its name goes up on your road.</p>' +
+        '<div class="row"><a class="primary sheet-btn" href="#' + c.id + '">Go to this idea</a><button class="ghost" data-close>Not now</button></div>';
+    }
+    showSheet(h);
+  }
+
+  function openBreak(t){
+    const A = BY_ID[t.a], B = BY_ID[t.b], key = crossKey(t), prev = store.get(key);
+    const said = c => {
+      const l = store.get('waiting.' + c.id + '.link');
+      return l ? '<div class="earlier"><div class="label">Your link · ' + esc(c.concept) + '</div><p>“' + esc(l) + '”</p></div>' : '';
+    };
+    $('sheet').innerHTML = '<button class="sheet-x" id="sheetX" aria-label="Close">×</button>' +
+      '<div class="label deeper-label">A break in the road</div>' +
+      '<h2 id="sheetTitle"><a href="#' + A.id + '">' + esc(A.concept) + '</a> <span class="and">and</span> <a href="#' + B.id + '">' + esc(B.concept) + '</a></h2>' +
+      '<p class="sheet-p">' + esc(t.text) + '</p>' + said(A) + said(B) +
+      '<div class="label">To cross it</div><div class="prompt sheet-q">' + esc(t.q) + '</div>' +
+      '<textarea id="crossEntry" aria-label="Your answer" placeholder="Write your way across.">' + esc(prev || '') + '</textarea><div class="err" id="crossErr" role="alert"></div>' +
+      '<div class="row"><button class="primary" id="crossSave">' + (prev ? 'Update' : 'Cross the road') + '</button><button class="ghost" id="crossClose">Not now</button></div>';
+    $('sheetBg').classList.add('show');
+    $('sheet').classList.add('show');
+    $('sheet').scrollTop = 0;
+    $('sheetX').addEventListener('click', closeBreak);
+    $('crossClose').addEventListener('click', closeBreak);
+    $('crossEntry').addEventListener('input', () => { $('crossErr').textContent = ''; });
+    $('crossSave').addEventListener('click', () => {
+      const v = $('crossEntry').value.trim();
+      if (!v) { $('crossErr').textContent = 'Write something first, or tap Not now.'; $('crossEntry').focus(); return; }
+      if (!store.set(key, v)) { $('crossErr').textContent = 'This browser isn’t keeping data, so this can’t be saved.'; return; }
+      closeBreak();
+      renderRoad();
+    });
+  }
+  function closeBreak(){
+    if (!$('sheet')) return;
+    $('sheet').classList.remove('show');
+    $('sheetBg').classList.remove('show');
+    if (document.activeElement) document.activeElement.blur();
+  }
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') closeBreak(); });
+
+
+
+  /* ---------- Sample run-through (kept in memory only, never saved) ---------- */
+  const DEMO_STEPS = [
+    { id: 'control', when: 'Monday · bus stop', side: 'a',
+      answer: 'Whether the 7:40 would turn up. I checked the app four times. It came when it came.' },
+    { id: 'flux', when: 'Tuesday · coffee queue', side: 'a',
+      answer: 'I used to hate running. Somewhere in the last two years it became the thing I miss when I skip it, and I can’t point to the week it changed.' },
+    { id: 'being-is-one', when: 'Wednesday · waiting room', side: 'a',
+      answer: 'The last lap of a swim at the beach in January. No clock, no next thing, just the cold.' },
+    { id: 'embodiment', when: 'Thursday · lunch break', side: 'a',
+      answer: 'Riding home downhill in the dark. My hands brake before I’ve decided to.' },
+    { id: 'mimetic-desire', when: 'Friday · before a meeting', side: 'a',
+      answer: 'A better bike than mine. I only started wanting it after the person I ride with got one.' }
+  ];
+  const DEMO_EXTRA = {
+    'waiting.mind-body-dualism.link': 'Exhausted at 11pm and still scrolling. My body wanted bed; something else wanted one more video.',
+    'waiting.the-absurd.link': 'Two hours of commuting a day. I stopped asking why and started reading on the train.',
+    'waiting.the-absurd.side': 'nagel',
+    'waiting.examined-life.link': 'Checking my phone before I’m properly awake. I’ve never once decided to do it.',
+    'waiting.cross.flux~being-is-one': 'The way I swim has changed every year, but being in the water feels exactly the same as it did when I was ten.'
+  };
+  function demoSeed(){
+    const d = Object.assign({}, DEMO_EXTRA);
+    DEMO_STEPS.forEach(s => { d['waiting.' + s.id + '.link'] = s.answer; d['waiting.' + s.id + '.side'] = s.side; });
+    return d;
+  }
+  function renderDemo(){
+    $('topL').innerHTML = BACK;
+    let h = '<main class="feed" id="feed">' +
+      '<section class="screen text"><div class="body"><div class="label deeper-label">Sample run-through</div><h2>A week of waiting</h2>' +
+      '<p style="margin-top:16px">Sam opens the app in the gaps of an ordinary week: a bus stop, a queue, ten minutes before a meeting. Here are five of the cards Sam answered, and the road they make.</p>' +
+      '<p>This is a made-up person. Nothing here is saved to your own road.</p></div>' + hint('Swipe up') + '</section>';
+    DEMO_STEPS.forEach(s => {
+      const c = BY_ID[s.id]; if (!c) return;
+      const who = s.side === 'a' ? c.thinker : (c.objection ? c.objection.who : '');
+      h += '<section class="screen text demo-step"><div class="demo-art" style="background-image:url(\'' + img(c) + '\')"></div><div class="body">' +
+        '<div class="demo-when">' + esc(s.when) + '</div><h2>' + esc(c.concept) + '</h2><div class="dates">' + esc(c.thinker) + '</div>' +
+        '<div class="label" style="margin-top:22px">Your turn</div><div class="prompt">' + esc(c.prompt) + '</div>' +
+        '<div class="demo-answer" data-text="' + esc(s.answer) + '">' + esc(s.answer) + '</div>' +
+        '<div class="demo-saved">Saved' + (who ? ' · sided with ' + esc(who) : '') + '</div></div>' + hint('Next card') + '</section>';
+    });
+    h += '<section class="screen text"><div class="body"><div class="label deeper-label">End of the week</div><h2>Sam’s road</h2>' +
+      '<p style="margin-top:16px">Five answers here, three more on other days, and one break in the road crossed. This is the map they make.</p>' +
+      '<a class="primary demo-go" href="#demo-road">See Sam’s road</a><a class="homelink" href="#">Back to all ideas</a></div></section></main>';
+    $('view').innerHTML = h;
+    $('feed').scrollTop = 0;
+    const feed = $('feed'), screens = [...feed.querySelectorAll('.screen')];
+    $('steps').innerHTML = screens.map((_, i) => '<i' + (i === 0 ? ' class="on"' : '') + '></i>').join('');
+    const bars = [...$('steps').children];
+    $('top').classList.remove('solid');
+    const still = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const type = el => {
+      if (still || el.dataset.done) return;
+      el.dataset.done = '1';
+      const full = el.dataset.text; let i = 0;
+      el.textContent = '';
+      const tick = () => { if (!document.body.contains(el)) return; i += 2; el.textContent = full.slice(0, i); if (i < full.length) setTimeout(tick, 28); };
+      setTimeout(tick, 350);
+    };
+    if (!('IntersectionObserver' in window)) return;
+    const io = new IntersectionObserver(entries => {
+      entries.forEach(e => {
+        if (!e.isIntersecting) return;
+        const i = screens.indexOf(e.target);
+        bars.forEach((b, j) => b.classList.toggle('on', j <= i));
+        $('top').classList.toggle('solid', i > 0);
+        const a = e.target.querySelector('.demo-answer');
+        if (a) type(a);
+      });
+    }, { root: feed, rootMargin: '-50% 0px -50% 0px', threshold: 0 });
+    screens.forEach(s => io.observe(s));
+  }
+
   /* ---------- Routing ---------- */
   function route(){
     const id = location.hash.replace('#', '');
     const c = BY_ID[id];
-    if (c) { renderCard(c); setSound(c); } else { renderHome(); setSound(null); }
+    if (id === 'demo') { DEMO = demoSeed(); renderDemo(); setSound(null); return; }
+    if (id === 'demo-road') { if (!DEMO) DEMO = demoSeed(); renderRoad(); setSound(null); return; }
+    DEMO = null;
+    if (c) { renderCard(c); setSound(c); }
+    else if (id === 'road') { renderRoad(); setSound(null); }
+    else { renderHome(); setSound(null); }
   }
   window.addEventListener('hashchange', route);
 
